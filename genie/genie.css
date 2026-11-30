@@ -56,7 +56,7 @@ body {
 .back:hover, .back:focus-visible { background: var(--signal); color: #fff; outline: none; }
 .skip { position: fixed; z-index: 11; left: 16px; top: -80px; }
 .skip:focus-visible { top: 64px; }
-.mode { margin: 0; font-size: 13px; color: var(--on-bar); opacity: 0.75; }
+.mode { margin: 0; font-size: 13px; color: var(--on-bar); }
 .mode a { color: inherit; }
 
 /* Fixed stage: the canvas, the floor and (in CSS mode) the cards are all positioned by genie.js. */
@@ -94,7 +94,6 @@ body {
 .card h1 { font-size: clamp(40px, 9vw, 76px); }
 .card h2 { font-size: clamp(30px, 6vw, 48px); }
 .card p { margin: 0 0 12px; max-width: 62ch; }
-.card .kicker { color: var(--signal); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; font-size: 13px; }
 .card .lede { font-size: 1.15em; font-weight: 600; color: var(--ink); }
 .card .hint { color: var(--ink-soft); font-size: 14px; }
 .card img { display: block; width: 100%; height: auto; border-radius: 12px; margin: 6px 0 14px; }
