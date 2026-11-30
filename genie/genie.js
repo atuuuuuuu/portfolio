@@ -15,7 +15,7 @@ const modeLabel = document.querySelector('.mode');
 const cards = [...document.querySelectorAll('.card')];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 
-const PERSPECTIVE = 900;   // px, like CSS perspective()
+const PERSPECTIVE = 1600;  // px, like CSS perspective(); far camera for a gentle lean
 const TOP = 88;            // first card's top, below the back button
 const GAP = 40;
 const GRID = 80;           // floor grid cell, px
@@ -32,9 +32,10 @@ let vel = 0, lastY = scrollY, lastT = performance.now();
 const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 // Tuned against the real effect (BCGenieEffect, github.com/Ciechan/BCGenieEffect): the sides bend along an
 // ease-in-out curve toward the target edge and the content slides along them; nothing is squashed.
-// Scroll only borrows the start of that motion, so cards narrow at most 35%, and only near the edge.
-const NARROW = 0.35;               // how much a card narrows right at the edge, at full speed
-const REACH = 0.75;                // how far up the screen the curve reaches, in screen heights
+// Scroll only borrows the very start of that motion: cards narrow at most 12%, only near the edge, and only on a
+// fast flick (reading-speed scrolling does nothing). Same limits as the main page's tilt (see flythrough.js).
+const NARROW = 0.12;               // how much a card narrows right at the edge, at full speed
+const REACH = 0.6;                 // how far up the screen the curve reaches, in screen heights
 const throat = () => H * (1 - dirS);   // the top edge when scrolling down, the bottom edge when scrolling up
 const funnel = (y) => smooth(0, 1, 1 - Math.abs(y - throat()) / (REACH * H));
 const warpX = (x, y) => W / 2 + (x - W / 2) * (1 - NARROW * pinch * funnel(y));
@@ -44,25 +45,27 @@ function step() {
   const dt = Math.min(0.05, Math.max(0.001, (now - lastT) / 1000));
   lastT = now;
   const y = scrollY;
-  vel += ((y - lastY) / dt - vel) * (1 - Math.exp(-dt * 12));   // smoothed px/s
+  vel += ((y - lastY) / dt - vel) * (1 - Math.exp(-dt * 6));    // smoothed px/s, ~170 ms
   lastY = y;
   if (Math.abs(vel) < 1) vel = 0;
   if (vel > 40) dirS += (1 - dirS) * 0.2; else if (vel < -40) dirS += (0 - dirS) * 0.2;
 
   const still = reduce.matches;
   // Underdamped springs: they overshoot a little when the target drops to 0, which is the "snap back".
-  const pinchTarget = still ? 0 : 1 - Math.exp(-Math.abs(vel) / 2500);   // eases in, never slams to full
-  pinchVel += (170 * (pinchTarget - pinch) - 18 * pinchVel) * dt;          // damping 0.7: one small settle, no wobble
-  pinch = Math.max(-0.05, pinch + pinchVel * dt);
-  const tiltTarget = still ? 0 : Math.min(14, Math.abs(vel) / 150);
-  tiltKickVel += (120 * (tiltTarget - tiltKick) - 12 * tiltKickVel) * dt;
+  const speed = Math.min(1, Math.max(0, (Math.abs(vel) - 600) / 3400));   // 600 px/s dead zone, full at 4000
+  const ease = speed * speed * (3 - 2 * speed);
+  const pinchTarget = still ? 0 : ease;
+  pinchVel += (60 * (pinchTarget - pinch) - 14 * pinchVel) * dt;           // damping 0.9: eases back, barely settles
+  pinch = Math.max(0, pinch + pinchVel * dt);
+  const tiltTarget = still ? 0 : 4 * ease;                                 // 4 degrees at most
+  tiltKickVel += (40 * (tiltTarget - tiltKick) - 12.6 * tiltKickVel) * dt;   // critically damped
   tiltKick += tiltKickVel * dt;
 
-  const tilt = still ? 0 : 12 * smooth(0, 0.7 * H, y) + tiltKick;   // flat on the first screen, then tilted back
+  const tilt = still ? 0 : tiltKick;   // flat at rest, so text stays sharp
   const m = new DOMMatrix()
     .translate(W / 2, H * 0.55)
     .multiply(new DOMMatrix([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, -1 / PERSPECTIVE, 0, 0, 0, 1]))
-    .translate(0, 0, -tilt * 5)
+    .translate(0, 0, -H * 0.45 * Math.sin((tilt * Math.PI) / 180))   // no zoom: the bottom edge never grows
     .rotate(tilt, 0, 0)
     .translate(-W / 2, -H * 0.55);
 

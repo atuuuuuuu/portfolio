@@ -5,16 +5,15 @@ is [Lenis](https://github.com/darkroomengineering/lenis) 1.3.27 for smooth scrol
 
 ## Scroll flythrough (`flythrough.js`)
 
-While you scroll, the whole page tilts back into a 3D world and levels out when you stop. The page stays real
+When you scroll fast, the whole page leans back up to 4 degrees into a 3D world and eases back to flat when you slow down; reading-speed scrolling does nothing. Limits follow common scroll-velocity practice (about 4 degrees, smoothed velocity, no zoom or parallax). The page stays real
 HTML: the hero, ticker, each section and the footer get one shared perspective `matrix3d`, so they move as a
-single sheet. Behind it, a Canvas 2D world (a grid plane and stars at different depths, drawn from the same
-matrix) shows around the tilted sheet. Off under `prefers-reduced-motion`.
+single sheet. Behind it, a Canvas 2D world (a navy grid drawn from the same matrix) shows in the slivers around the sheet. Off under `prefers-reduced-motion`.
 
 ## Genie Portfolio (`genie/`)
 
 A second page at `genie/` (https://atuuuuuuu.github.io/portfolio/genie/), shown as the project "Genie Portfolio" in Selected work.
-The portfolio as a stack of cards: as you scroll, the page tilts back into 3D and the cards pinch like the macOS
-Genie effect, then spring back when scrolling stops. A back button returns to this page.
+The portfolio as a stack of cards: on a fast scroll they lean back (4 degrees at most) and bend in at the edge (12% at most)
+like the start of the macOS Genie effect, then settle flat. A back button returns to this page.
 
 In Chromium with the HTML-in-Canvas API (`chrome://flags/#canvas-draw-element`) the cards are real HTML inside
 `<canvas content="drawable">`, uploaded to WebGL 2 with `texElementSubImage2D` and drawn as bent meshes;
