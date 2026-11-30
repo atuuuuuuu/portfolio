@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Genie Portfolio · Usukhbayar Idertsog</title>
+  <meta name="description" content="Usukhbayar Idertsog's portfolio as a stack of cards that tilt back into 3D and pinch like the Mac Genie effect as you scroll. Built with Chrome's HTML-in-Canvas API and WebGL.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0B1240">
+  <link rel="canonical" href="https://atuuuuuuu.github.io/portfolio/genie/">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+  <link rel="stylesheet" href="genie.css">
+  <script type="module" src="genie.js"></script>
+</head>
+<body>
+  <a class="back skip" href="#intro">Skip to content</a>
+  <header class="bar">
+    <a class="back" href="../">&larr; Back to portfolio</a>
+    <p class="mode" role="status"></p>
+  </header>
+
+  <!-- With HTML-in-Canvas (Chromium, chrome://flags/#canvas-draw-element) the cards move into this canvas
+       and WebGL draws them. Without it, genie.js transforms the same cards with CSS. -->
+  <canvas class="gl" content="drawable" hidden></canvas>
+  <div class="floor" aria-hidden="true"></div>
+
+  <main class="deck">
+    <article class="card intro" id="intro" tabindex="-1">
+      <p class="kicker">Genie Portfolio</p>
+      <h1>Usukhbayar<br>Idertsog</h1>
+      <p class="lede">Scroll. The page tilts back into 3D and the cards pinch like a Mac window going into the Dock. Stop, and they snap back.</p>
+      <p class="hint">Real HTML drawn into a WebGL canvas with Chrome's HTML-in-Canvas API. Links and text still work.</p>
+    </article>
+
+    <article class="card project">
+      <h2 translate="no">Convrt</h2>
+      <p class="lede">Drag a file. Hold Shift. Drop it on a slice.</p>
+      <img src="../assets/convrt-wheels-800.webp" width="800" height="298" alt="Convrt's three wheels: Convert with image formats, Tools with compress and crop, and Actions with AirDrop and Quick Look.">
+      <p>A macOS menu bar app that converts images, audio, video and PDFs. Start dragging a file, hold Shift, and a wheel of formats opens right at your cursor. Fully offline.</p>
+      <ul class="tags"><li>Swift</li><li>SwiftUI</li><li>AppKit</li><li>AVFoundation</li><li>PDFKit</li></ul>
+      <p class="links"><a href="https://github.com/atuuuuuuu/Convrt">Source code</a><a href="https://github.com/atuuuuuuu/Convrt/releases/latest">Download for macOS</a></p>
+    </article>
+
+    <article class="card project">
+      <h2 translate="no">Scrollr</h2>
+      <p class="lede">Reverse your mouse. Keep your trackpad.</p>
+      <img src="../assets/scrollr-menu-800.webp" width="800" height="396" alt="Scrollr's menu bar menu with Reverse Mouse Scrolling and the connected mice, next to its settings window.">
+      <p>A tiny macOS menu bar app that flips the scroll direction of your mouse and leaves the trackpad alone, with a switch for each mouse.</p>
+      <ul class="tags"><li>Swift</li><li>SwiftUI</li><li>Core Graphics</li><li>IOKit</li></ul>
+      <p class="links"><a href="https://github.com/atuuuuuuu/Scrollr">Source code</a><a href="https://github.com/atuuuuuuu/Scrollr/releases/latest">Download for macOS</a></p>
+    </article>
+
+    <article class="card project">
+      <h2 translate="no">Unpacked</h2>
+      <p class="lede">Your data exports, unpacked. Privately.</p>
+      <img src="../assets/unpacked-light-800.webp" width="800" height="500" alt="Unpacked showing charts of a year of Spotify listening history.">
+      <p>Drop the ZIP that Spotify, Instagram or YouTube gives you and see clear charts of your own data. Everything runs in your browser; nothing is uploaded.</p>
+      <ul class="tags"><li>TypeScript</li><li>React</li><li>Vite</li><li>d3</li><li>Playwright</li></ul>
+      <p class="links"><a href="https://atuuuuuuu.github.io/unpacked/">Try it</a><a href="https://github.com/atuuuuuuu/unpacked">Source code</a></p>
+    </article>
+
+    <article class="card">
+      <h2>About</h2>
+      <p class="lede">I'm Usukhbayar, 17, a third-year student at New Mongol College of Technology in Ulaanbaatar.</p>
+      <p>I build small tools to find out how things work. Most start with something that annoys me every day, like a mouse that scrolls the wrong way or a file in the wrong format, and end as an app other people can download.</p>
+      <p>I write Swift for the Mac and TypeScript for the web, and also C++, Java and Python. Away from code, I produce music in FL Studio.</p>
+    </article>
+
+    <article class="card">
+      <h2>Experience</h2>
+      <dl class="timeline">
+        <dt>Now</dt><dd>Third-year student, New Mongol College of Technology</dd>
+        <dt>Nov 2026</dt><dd>Released Convrt, Scrollr and Unpacked as open source</dd>
+        <dt>Nov 2026</dt><dd><a href="https://dev.to/atuuuuuuu/swiftuis-menubarextra-writes-isinserted-back-on-every-update-and-how-that-cost-me-97-cpu-6ej">How a SwiftUI menu bar bug cost me 97% CPU</a>, on dev.to</dd>
+        <dt>2026</dt><dd>NASA Space Apps Challenge: Earth Jukebox with team RUSTMN</dd>
+      </dl>
+    </article>
+
+    <article class="card contact">
+      <h2>Contact</h2>
+      <p class="lede">Questions, ideas or opportunities: email me.</p>
+      <p class="email"><a href="mailto:idertsogusukhbayar@gmail.com">idertsogusukhbayar@gmail.com</a></p>
+      <p class="links"><a href="https://github.com/atuuuuuuu">GitHub</a><a href="https://dev.to/atuuuuuuu">dev.to</a><a href="../">Back to portfolio</a></p>
+    </article>
+  </main>
+
+  <div class="spacer" aria-hidden="true"></div>
+</body>
+</html>

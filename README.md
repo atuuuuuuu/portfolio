@@ -3,14 +3,17 @@
 A one-page portfolio in plain HTML, CSS and JavaScript. No build step, no trackers. The only third-party code
 is [Lenis](https://github.com/darkroomengineering/lenis) 1.3.27 for smooth scrolling, saved in `vendor/` (MIT).
 
-## 3D world (`world/`)
+## Genie Portfolio (`genie/`)
 
-A second page at `world/` (https://atuuuuuuu.github.io/portfolio/world/), shown here as the project "Aero World" in Selected work.
-It is a Frutiger Aero / Windows 7 style 3D world you walk around in as Aero, a little glossy robot, with four
-glass plazas (About me, Projects, Experience, Contact) that open Windows 7 windows. It has its own
-`index.html`, `styles.css`, `world.js` and `vendor/` (three.js r170, MIT), and shares `assets/` with this page.
-First visit shows a short how-to-play; the ? button shows it again. `world/?text` is its text version.
-Test: `node test/world.mjs` (with the server running).
+A second page at `genie/` (https://atuuuuuuu.github.io/portfolio/genie/), shown as the project "Genie Portfolio" in Selected work.
+The portfolio as a stack of cards: as you scroll, the page tilts back into 3D and the cards pinch like the macOS
+Genie effect, then spring back when scrolling stops. A back button returns to this page.
+
+In Chromium with the HTML-in-Canvas API (`chrome://flags/#canvas-draw-element`) the cards are real HTML inside
+`<canvas content="drawable">`, uploaded to WebGL 2 with `texElementSubImage2D` and drawn as bent meshes;
+`updateElementGeometry` keeps their links clickable. Other browsers get the same cards with CSS `matrix3d`
+transforms and a curved `clip-path`. Files: `genie/index.html`, `genie.css`, `genie.js`. No dependencies.
+Test: `node test/genie.mjs` (with the server running).
 
 ## Run it
 

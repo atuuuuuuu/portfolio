@@ -1,0 +1,114 @@
+/* Same two inks as the main site, on a deep field so the tilted floor reads as a world. */
+:root {
+  --bg: #1638C9;
+  --bg-deep: #0B1240;
+  --grid: rgba(243, 245, 250, 0.22);
+  --card: #F3F5FA;
+  --ink: #1638C9;
+  --ink-soft: #4D5FA8;
+  --signal: #E0115F;
+  --on-bar: #F3F5FA;
+  --rule: rgba(22, 56, 201, 0.18);
+  --wide: 125%;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0B1240; --bg-deep: #050826; --grid: rgba(220, 227, 255, 0.16);
+    --card: #131C55; --ink: #DCE3FF; --ink-soft: #9AA6DD; --signal: #FF4F8B; --rule: rgba(220, 227, 255, 0.18);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0B1240; --bg-deep: #050826; --grid: rgba(220, 227, 255, 0.16);
+  --card: #131C55; --ink: #DCE3FF; --ink-soft: #9AA6DD; --signal: #FF4F8B; --rule: rgba(220, 227, 255, 0.18);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--bg-deep); touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(120% 80% at 50% 0%, var(--bg) 0%, var(--bg-deep) 70%) fixed;
+  color: var(--ink);
+  font: 400 17px/1.5 Archivo, system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+.bar {
+  position: fixed; z-index: 10; inset: 0 0 auto 0;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  padding: max(14px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 14px max(16px, env(safe-area-inset-left));
+  pointer-events: none;
+}
+.bar > * { pointer-events: auto; }
+.back {
+  display: inline-block;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+  font-weight: 650; font-stretch: var(--wide);
+  text-decoration: none;
+  box-shadow: 0 6px 24px rgba(5, 8, 38, 0.35);
+}
+.back:hover, .back:focus-visible { background: var(--signal); color: #fff; outline: none; }
+.skip { position: fixed; z-index: 11; left: 16px; top: -80px; }
+.skip:focus-visible { top: 64px; }
+.mode { margin: 0; font-size: 13px; color: var(--on-bar); opacity: 0.75; }
+.mode a { color: inherit; }
+
+/* Fixed stage: the canvas, the floor and (in CSS mode) the cards are all positioned by genie.js. */
+.gl { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+.gl[hidden] { display: none; }
+.floor {
+  position: fixed; left: 0; top: 0; transform-origin: 0 0;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 80px 80px;
+  pointer-events: none;
+}
+.deck { position: fixed; inset: 0; }
+.spacer { pointer-events: none; }
+
+.card {
+  position: absolute; left: 0; top: 0;
+  transform-origin: 0 0;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 22px;
+  padding: clamp(20px, 4vw, 36px);
+  will-change: transform, clip-path;
+}
+/* Inside the canvas the browser lays cards out itself; genie.js only reads their size. */
+.gl .card { position: static; will-change: auto; }
+
+.card h1, .card h2 {
+  text-wrap: balance;
+  margin: 0 0 8px;
+  font-weight: 800; font-stretch: var(--wide);
+  line-height: 0.95; letter-spacing: -0.02em;
+}
+.card h1 { font-size: clamp(40px, 9vw, 76px); }
+.card h2 { font-size: clamp(30px, 6vw, 48px); }
+.card p { margin: 0 0 12px; max-width: 62ch; }
+.card .kicker { color: var(--signal); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; font-size: 13px; }
+.card .lede { font-size: 1.15em; font-weight: 600; color: var(--ink); }
+.card .hint { color: var(--ink-soft); font-size: 14px; }
+.card img { display: block; width: 100%; height: auto; border-radius: 12px; margin: 6px 0 14px; }
+.card a { color: var(--ink); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.card a:hover, .card a:focus-visible { color: var(--signal); outline: none; }
+.card a:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; border-radius: 4px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; padding: 0; list-style: none; }
+.tags li { padding: 3px 10px; border: 1px solid var(--rule); border-radius: 999px; font-size: 13px; color: var(--ink-soft); }
+.links { display: flex; flex-wrap: wrap; gap: 8px 20px; font-weight: 650; }
+.timeline { display: grid; grid-template-columns: auto 1fr; gap: 10px 18px; margin: 12px 0 0; }
+.timeline dt { font-weight: 700; color: var(--signal); white-space: nowrap; }
+.timeline dd { margin: 0; }
+.email { font-size: clamp(18px, 4.4vw, 30px); font-weight: 750; font-stretch: var(--wide); overflow-wrap: anywhere; }
+
+@media (prefers-reduced-motion: reduce) {
+  .card { will-change: auto; }
+}
