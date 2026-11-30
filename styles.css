@@ -14,6 +14,9 @@
   --measure: 66ch;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);     /* long, soft landing */
   --ease-flow: cubic-bezier(0.65, 0, 0.35, 1);
+  --world: #0B1240;        /* the 3D world behind the page while it tilts (flythrough.js) */
+  --world-grid: rgba(220, 227, 255, 0.2);
+  --world-star: #DCE3FF;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
@@ -24,6 +27,7 @@
     --signal: #FF4F8B;
     --on-signal: #0B1240;
     --rule: rgba(220, 227, 255, 0.18);
+    --world: #040720;
     color-scheme: dark;
   }
 }
@@ -329,3 +333,8 @@ h2, h3 { text-wrap: balance; }
   .links a { border: 0; padding: 0; }
   .links a::after { content: " (" attr(href) ")"; font-weight: 400; font-size: 9pt; }
 }
+
+/* Flythrough (flythrough.js): while scrolling, the blocks tilt back over a canvas world. */
+.flying .section, .flying .footer { background: var(--paper); }
+/* Sections sit inside main's side padding: fill those gutters with paper so the sheet stays one piece. */
+.flying .section { box-shadow: calc(-1 * var(--gutter)) 0 0 var(--paper), var(--gutter) 0 0 var(--paper); }

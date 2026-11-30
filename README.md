@@ -3,6 +3,13 @@
 A one-page portfolio in plain HTML, CSS and JavaScript. No build step, no trackers. The only third-party code
 is [Lenis](https://github.com/darkroomengineering/lenis) 1.3.27 for smooth scrolling, saved in `vendor/` (MIT).
 
+## Scroll flythrough (`flythrough.js`)
+
+While you scroll, the whole page tilts back into a 3D world and levels out when you stop. The page stays real
+HTML: the hero, ticker, each section and the footer get one shared perspective `matrix3d`, so they move as a
+single sheet. Behind it, a Canvas 2D world (a grid plane and stars at different depths, drawn from the same
+matrix) shows around the tilted sheet. Off under `prefers-reduced-motion`.
+
 ## Genie Portfolio (`genie/`)
 
 A second page at `genie/` (https://atuuuuuuu.github.io/portfolio/genie/), shown as the project "Genie Portfolio" in Selected work.

@@ -86,6 +86,27 @@ try {
   assert.equal(await js('document.querySelector(".hero-ghost").getAttribute("href")'), '#work', 'hero "See my work" button');
   await shot('desktop-full', true);
 
+  // Flythrough: scrolling tilts the page back over the canvas world, stopping levels it out.
+  await js('scrollTo(0, 0), true');
+  await sleep(600);
+  const flying = await js(`new Promise((done) => {
+    let n = 0, seen = null;
+    const t = setInterval(() => {
+      scrollBy(0, 80);
+      if (!seen && document.documentElement.classList.contains('flying')) seen = {
+        transform: document.querySelector('.section').style.transform || document.querySelector('.hero').style.transform,
+        wide: document.documentElement.scrollWidth <= innerWidth,
+      };
+      if (++n === 20) { clearInterval(t); done(seen); }
+    }, 16);
+  })`);
+  assert.ok(flying, 'scrolling tilts the page');
+  assert.match(flying.transform, /^matrix3d\(/, 'the page blocks get a 3D transform');
+  assert.equal(flying.wide, true, 'no sideways scroll while tilted');
+  await shot('flythrough');
+  await sleep(1800);
+  assert.equal(await js('!document.documentElement.classList.contains("flying") && [...document.querySelectorAll(".hero, .ticker, .section, .footer")].every((e) => !e.style.transform)'), true, 'page is flat again at rest');
+
   await load(1440, 900, { dark: true });
   await shot('desktop-dark-full', true);
 
@@ -134,6 +155,9 @@ try {
   await sleep(400);
   assert.equal((await canvasPrint())[1], still, 'flow field is a still picture');
   await shot('reduced-motion-hero');
+  await js('scrollBy(0, 600), true');
+  await sleep(200);
+  assert.equal(await js('document.documentElement.classList.contains("flying")'), false, 'reduced motion: no flythrough');
 
   // Link preview (og:image), 1200 x 630
   await load(1200, 630);

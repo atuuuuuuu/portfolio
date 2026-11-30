@@ -30,10 +30,14 @@ let dirS = 1;                     // 1 = scrolling down (funnel at the top), 0 =
 let vel = 0, lastY = scrollY, lastT = performance.now();
 
 const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-const throat = () => H * (1.15 - 1.3 * dirS);
-const funnel = (y) => smooth(0, 1, 1 - Math.abs(y - throat()) / (1.3 * H));
-const warpX = (x, y) => W / 2 + (x - W / 2) * (1 - 0.85 * pinch * funnel(y));
-const warpY = (y) => { const k = pinch * funnel(y); return y + (throat() - y) * 0.22 * k * Math.abs(k); };
+// Tuned against the real effect (BCGenieEffect, github.com/Ciechan/BCGenieEffect): the sides bend along an
+// ease-in-out curve toward the target edge and the content slides along them; nothing is squashed.
+// Scroll only borrows the start of that motion, so cards narrow at most 35%, and only near the edge.
+const NARROW = 0.35;               // how much a card narrows right at the edge, at full speed
+const REACH = 0.75;                // how far up the screen the curve reaches, in screen heights
+const throat = () => H * (1 - dirS);   // the top edge when scrolling down, the bottom edge when scrolling up
+const funnel = (y) => smooth(0, 1, 1 - Math.abs(y - throat()) / (REACH * H));
+const warpX = (x, y) => W / 2 + (x - W / 2) * (1 - NARROW * pinch * funnel(y));
 
 function step() {
   const now = performance.now();
@@ -47,10 +51,10 @@ function step() {
 
   const still = reduce.matches;
   // Underdamped springs: they overshoot a little when the target drops to 0, which is the "snap back".
-  const pinchTarget = still ? 0 : Math.min(1, Math.abs(vel) / 2200);
-  pinchVel += (260 * (pinchTarget - pinch) - 14 * pinchVel) * dt;
-  pinch = Math.max(-0.2, pinch + pinchVel * dt);
-  const tiltTarget = still ? 0 : Math.min(24, Math.abs(vel) / 90);
+  const pinchTarget = still ? 0 : 1 - Math.exp(-Math.abs(vel) / 2500);   // eases in, never slams to full
+  pinchVel += (170 * (pinchTarget - pinch) - 18 * pinchVel) * dt;          // damping 0.7: one small settle, no wobble
+  pinch = Math.max(-0.05, pinch + pinchVel * dt);
+  const tiltTarget = still ? 0 : Math.min(14, Math.abs(vel) / 150);
   tiltKickVel += (120 * (tiltTarget - tiltKick) - 12 * tiltKickVel) * dt;
   tiltKick += tiltKickVel * dt;
 
@@ -96,7 +100,7 @@ function drawCSS({ m, y }) {
     const left = [], right = [];
     for (let i = 0; i <= 16; i++) {
       const sy = ry + (r.h * i) / 16;
-      const py = (warpY(sy) - ry).toFixed(1);
+      const py = (sy - ry).toFixed(1);
       left.push(`${(warpX(r.x, sy) - r.x).toFixed(1)}px ${py}px`);
       right.unshift(`${(warpX(r.x + r.w, sy) - r.x).toFixed(1)}px ${py}px`);
     }
@@ -120,9 +124,8 @@ out vec2 vUV; out vec2 vP; out float vFog;
 void main() {
   vec2 p = uRect.xy + aUV * uRect.zw;
   vP = p + vec2(0.0, uScroll);
-  float k = uPinch * smoothstep(0.0, 1.0, 1.0 - abs(p.y - uThroat) / (1.3 * uView.y));
-  p.x = uView.x * 0.5 + (p.x - uView.x * 0.5) * (1.0 - 0.85 * k);
-  p.y += (uThroat - p.y) * 0.22 * k * abs(k);
+  float k = uPinch * smoothstep(0.0, 1.0, 1.0 - abs(p.y - uThroat) / (${REACH.toFixed(2)} * uView.y));
+  p.x = uView.x * 0.5 + (p.x - uView.x * 0.5) * (1.0 - ${NARROW.toFixed(2)} * k);
   vec4 q = uM * vec4(p, 0.0, 1.0);
   gl_Position = vec4(q.x / uView.x * 2.0 - q.w, q.w - q.y / uView.y * 2.0, 0.0, q.w);
   vUV = aUV;
