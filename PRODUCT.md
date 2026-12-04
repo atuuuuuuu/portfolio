@@ -24,7 +24,7 @@ Success: the visitor leaves **remembering him as a builder** and **emails him** 
 
 ## Positioning
 
-At 18 he ships real, finished, open-source software that other people install and use: two released macOS apps that install with Homebrew (Convrt, Scrollr), a live privacy-first web app (Unpacked), a NASA Space Apps Challenge project (Earth Jukebox) and published technical writing. The site demonstrates rather than claims: every project links to its code, release or live version.
+At 18 he ships real, finished, open-source software that other people install and use: two released macOS apps that install with Homebrew (Convrt, Wheelie), a live privacy-first web app (Unpacked), a NASA Space Apps Challenge project (Earth Jukebox) and published technical writing. The site demonstrates rather than claims: every project links to its code, release or live version.
 
 ## Operating Context
 
@@ -35,7 +35,7 @@ At 18 he ships real, finished, open-source software that other people install an
 ## Capabilities and Constraints
 
 - Plain HTML, CSS and JavaScript in this folder, no build step. The only third-party code is Lenis 1.3.27 (smooth scrolling), vendored in `vendor/` under MIT.
-- Content: Selected work (Convrt, Scrollr, Unpacked), Also built (Earth Jukebox, AI ChatAssistant, learning projects), About, Education and experience, Toolbox, Contact.
+- Content: Selected work (Convrt, Wheelie, Unpacked), Also built (Earth Jukebox, AI ChatAssistant, learning projects), About, Education and experience, Toolbox, Contact.
 - Languages and tools he uses: C++, Java, Python, Swift, TypeScript, JavaScript, HTML and CSS; Raylib, SwiftUI, AppKit, React, Vite, WebGL; VS Code, Xcode, Git, GitHub Actions, Homebrew; Vitest, Playwright, XCTest.
 - Open, not yet provided: domain, NASA Space Apps result, grades or exam scores, languages he speaks, a CV as PDF.
 
@@ -51,7 +51,7 @@ At 18 he ships real, finished, open-source software that other people install an
 
 ## Evidence on Hand
 
-- Repositories and releases on https://github.com/atuuuuuuu: Convrt (v1.0.1), Scrollr (v1.0.1), unpacked (live at https://atuuuuuuu.github.io/unpacked/), earth-jukebox, AI-ChatAssistant, study-timer, budget-tracker, photo-renamer. Homebrew tap `atuuuuuuu/tap`.
+- Repositories and releases on https://github.com/atuuuuuuu: Convrt (v1.0.1), Wheelie (v1.0.1), unpacked (live at https://atuuuuuuu.github.io/unpacked/), earth-jukebox, AI-ChatAssistant, study-timer, budget-tracker, photo-renamer. Homebrew tap `atuuuuuuu/tap`.
 - Article: https://dev.to/atuuuuuuu/swiftuis-menubarextra-writes-isinserted-back-on-every-update-and-how-that-cost-me-97-cpu-6ej
 - Project screenshots in `assets/`, taken from the project repositories.
 - Absent, never fabricate: awards, competition placings, grades, testimonials, user counts. Star and download counts are small (single digits) and are not cited.
